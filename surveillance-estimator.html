@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free surveillance camera system installation estimator from 406 Technical Services — get a ballpark price for cameras, NVR, storage, and labor.">
+  <title>Surveillance Installation Estimator | 406 Technical Services</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --brand: #1f6feb;
+      --ink: #0f172a;
+      --muted: #475569;
+      --bg: #ffffff;
+      --bg2: #f8fafc;
+      --line: #e2e8f0;
+      --warn: #ea580c;
+      --success: #16a34a;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; padding: 0; background: var(--bg2); color: var(--ink); }
+    header, footer { background: #fff; padding: 1rem; text-align: center; border-bottom: 1px solid #ccc; }
+    footer { border-top: 1px solid #ccc; margin-top: 2rem; border-bottom: none; }
+    nav a { color: #fff; text-decoration: underline; }
+
+    main { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .intro { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    .intro h2 { margin-top: 0; }
+    .intro p { color: var(--muted); line-height: 1.6; }
+
+    form.estimator { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 1.5rem; display: grid; gap: 1.25rem; }
+    .field { display: grid; gap: .35rem; }
+    .field label { font-weight: 600; }
+    .field .hint { font-size: .85rem; color: var(--muted); font-weight: 400; }
+    .field input[type="number"], .field select {
+      padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 8px; font-size: 1rem; background: #fff; color: var(--ink);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .checkbox-row { display: flex; align-items: flex-start; gap: .6rem; }
+    .checkbox-row input { margin-top: .3rem; }
+
+    button.calc {
+      justify-self: start;
+      background: var(--brand); color: #fff; border: none; border-radius: 999px;
+      padding: .8rem 2rem; font-weight: 700; font-size: 1rem; cursor: pointer;
+    }
+    button.calc:hover { opacity: .9; }
+
+    #results { margin-top: 1.5rem; }
+    .result-card { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 1.5rem; margin-bottom: 1rem; }
+    .result-card h3 { margin-top: 0; color: var(--brand); }
+    table.linelist { width: 100%; border-collapse: collapse; }
+    table.linelist td { padding: .4rem 0; border-bottom: 1px solid var(--line); }
+    table.linelist td:last-child { text-align: right; white-space: nowrap; }
+    table.linelist tr.subtotal td { font-weight: 700; border-top: 2px solid var(--line); border-bottom: none; padding-top: .6rem; }
+
+    .total-banner {
+      background: var(--brand); color: #fff; border-radius: 10px; padding: 1.5rem; text-align: center;
+    }
+    .total-banner .amount { font-size: 2rem; font-weight: 800; margin: .25rem 0; }
+    .total-banner .note { opacity: .9; font-size: .9rem; }
+
+    .disclaimer { font-size: .85rem; color: var(--muted); line-height: 1.6; margin-top: 1rem; }
+    .disclaimer strong { color: var(--ink); }
+
+    .cta { text-align: center; margin-top: 1.5rem; }
+    a.button {
+      display: inline-block; text-align: center; text-decoration: none; border-radius: 999px;
+      padding: .75rem 1.75rem; font-weight: 700; border: 1px solid var(--brand); color: #fff; background: var(--brand);
+    }
+    a.button:hover { opacity: .9; }
+
+    .hidden { display: none; }
+
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (prefers-color-scheme: dark) {
+      body { background: #0b1220; color: #e6eaf2; }
+      header, footer { background: #0f172a; border-color: #1f2937; }
+      .intro, form.estimator, .result-card { background: #111827; border-color: #1f2937; }
+      .intro p, .field .hint, .disclaimer { color: #cbd5e1; }
+      .field input[type="number"], .field select { background: #1f2937; color: #e6eaf2; border-color: #374151; }
+      table.linelist td { border-color: #1f2937; }
+      nav a { color: #bbdefb; }
+    }
+  </style>
+</head>
+<body>
+  <header style="background: url('images/mountains.jpg') no-repeat center center; background-size: cover; color: white; padding: 1rem 0;">
+    <img src="images/logo.png" alt="406 Technical Services" style="height:60px">
+    <h1 style="margin:.25rem 0 0">Surveillance Installation Estimator</h1>
+    <p style="margin:.25rem 0 0">A ballpark price in under a minute — no experience needed</p>
+    <nav>
+      <div style="text-align: center; margin: 1rem 0;">
+        <a href="index.html">Home</a> |
+        <a href="services.html">Services</a> |
+        <a href="faq.html">FAQ</a> |
+        <a href="residential-plan.html">Residential Support Plans</a> |
+        <a href="training-tutoring.html">Training/Tutoring Plans</a> |
+        <a href="booking.html">Appointment Booking</a> |
+        <a href="surveillance-estimator.html" aria-current="page">Surveillance Estimator</a> |
+        <a href="blog.html">Blog</a> |
+        <a href="testimonials.html">Testimonials</a> |
+        <a href="portfolio.html">Portfolio</a> |
+        <a href="about.html">About</a> |
+        <a href="learn-ai.html">Learn AI</a> |
+        <a href="support.html">Support Request</a> |
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>How this works</h2>
+      <p>Answer a few questions about the cameras you want and where they're going. This tool builds a rough equipment list and labor estimate using typical Montavue camera system pricing and average install times. It's meant to give you a realistic ballpark before you book a consult — <strong>it is not a final quote.</strong> Actual pricing depends on an on-site look at your cable runs, mounting surfaces, and network setup.</p>
+    </section>
+
+    <form class="estimator" id="estimatorForm">
+      <div class="grid-2">
+        <div class="field">
+          <label for="outdoorCams">Outdoor cameras</label>
+          <input type="number" id="outdoorCams" min="0" max="64" value="3">
+        </div>
+        <div class="field">
+          <label for="indoorCams">Indoor cameras</label>
+          <input type="number" id="indoorCams" min="0" max="64" value="1">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="cameraTier">Camera quality</label>
+        <span class="hint">Not sure which to pick? "8MP with Smart Motion" is the most popular middle-ground choice — sharp video with fewer false alerts.</span>
+        <select id="cameraTier">
+          <option value="standard">Standard — 4MP (2K), basic day/night</option>
+          <option value="better">Better — 8MP (4K), sharper detail</option>
+          <option value="smart" selected>Best value — 8MP (4K) with Smart Motion Detection (AI alerts for people/vehicles)</option>
+          <option value="specialty">Specialty — 360° panoramic (wide coverage of a lot or entrance)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="difficulty">How hard is the install likely to be?</label>
+        <select id="difficulty">
+          <option value="easy">Easy — cameras mount on siding/soffit near the NVR, short cable runs</option>
+          <option value="standard" selected>Standard — mix of runs through attic/basement, typical single-story or small two-story home</option>
+          <option value="difficult">Difficult — brick/stucco exterior, long runs, high ladder work, or a large property</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="retention">How many days of video do you want stored?</label>
+        <span class="hint">Most homes are fine with 14–30 days. Businesses with theft/liability concerns often want 30–60.</span>
+        <select id="retention">
+          <option value="7">7 days</option>
+          <option value="14" selected>14 days</option>
+          <option value="30">30 days</option>
+          <option value="60">60 days</option>
+          <option value="90">90 days</option>
+        </select>
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="remoteAccess" checked>
+        <label for="remoteAccess">Set up remote viewing on my phone (recommended, included in most installs)</label>
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="detachedBuilding">
+        <label for="detachedBuilding">One or more cameras are on a detached building (garage, shop, barn) — may need an extra network switch</label>
+      </div>
+
+      <button type="submit" class="calc">Calculate My Estimate</button>
+    </form>
+
+    <div id="results" class="hidden">
+      <div class="result-card">
+        <h3>Equipment</h3>
+        <table class="linelist" id="equipmentTable"></table>
+      </div>
+      <div class="result-card">
+        <h3>Labor</h3>
+        <table class="linelist" id="laborTable"></table>
+      </div>
+
+      <div class="total-banner">
+        <div>Estimated Project Price</div>
+        <div class="amount" id="totalRange">$0 – $0</div>
+        <div class="note">Includes equipment (with markup), labor, and trip fee</div>
+      </div>
+
+      <p class="disclaimer">
+        <strong>This is a planning estimate, not a quote.</strong> It's built from typical Montavue equipment pricing and average install labor for the difficulty level you selected. Cable run distances, wall/roof materials, existing network gear, and permit or HOA requirements can move the real price up or down. Storage sizing is a rule-of-thumb based on your camera count, quality, and retention days — actual usage varies by how much motion the cameras see. Book a free consult and we'll confirm exact numbers on-site.
+      </p>
+
+      <div class="cta">
+        <a href="booking.html" class="button">Book a Free Consult</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 406 Technical Services &nbsp;|&nbsp; steve@406techservices.com &nbsp;|&nbsp; 406-209-8814</p>
+  </footer>
+
+  <script>
+    // ---------------------------------------------------------------------
+    // EDITABLE PRICING & LABOR ASSUMPTIONS
+    // Camera/NVR/switch prices sourced from montavue.com (Aug 2026).
+    // Labor rate, trip fee, markup, and minimum job are placeholder
+    // defaults — adjust these to match your actual costs/rates.
+    // ---------------------------------------------------------------------
+    const PRICING = {
+      cameras: {
+        standard:  { label: 'Standard 4MP (2K) camera',                     price: 124.95 },
+        better:    { label: '8MP (4K) camera',                              price: 159.95 },
+        smart:     { label: '8MP (4K) camera with Smart Motion Detection',  price: 219.95 },
+        specialty: { label: '360° panoramic (12MP) camera',                 price: 603.95 }
+      },
+      // Picked automatically based on total camera count.
+      nvrTiers: [
+        { maxChannels: 4,  price: 259.95, label: '4-channel NVR (est.)' },
+        { maxChannels: 8,  price: 439.95, label: '8-channel AI NVR' },
+        { maxChannels: 16, price: 499.95, label: '16-channel NVR' }
+      ],
+      extraPoeSwitch: { label: 'PoE network switch (for a detached building)', price: 109.95 },
+      storagePricePerTB: 25,       // surveillance-rated HDD, $/TB
+      cablingPerCamera: 30,        // materials: cable, connectors, weatherproof boot, mount
+      laborRatePerHour: 85,
+      hoursPerCamera: { easy: 1.0, standard: 1.5, difficult: 2.5 },
+      nvrSetupHours: 2,            // mount NVR, network config, camera naming, health check
+      remoteAccessHours: 1,
+      tripFee: 75,
+      equipmentMarkup: 0.20,       // 20% over equipment cost
+      minimumJobPrice: 500,
+      estimateRangePct: 0.12       // +/- range shown to the customer
+    };
+
+    // Rule-of-thumb storage use per camera per day, by tier (GB, motion-triggered recording)
+    const STORAGE_GB_PER_DAY = { standard: 15, better: 25, smart: 20, specialty: 35 };
+    const AVAILABLE_DRIVE_SIZES_TB = [1, 2, 3, 4, 6, 8, 10, 12, 16, 20];
+
+    function money(n) {
+      return n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+    }
+
+    function pickNvr(totalCameras) {
+      if (totalCameras <= 4) return [PRICING.nvrTiers[0]];
+      if (totalCameras <= 8) return [PRICING.nvrTiers[1]];
+      const units = Math.ceil(totalCameras / 16);
+      return Array(units).fill(PRICING.nvrTiers[2]);
+    }
+
+    function pickStorageTB(totalCameras, tier, retentionDays) {
+      const gbPerDay = STORAGE_GB_PER_DAY[tier];
+      const totalGB = totalCameras * gbPerDay * retentionDays;
+      const totalTB = totalGB / 1000;
+      for (const size of AVAILABLE_DRIVE_SIZES_TB) {
+        if (size >= totalTB) return size;
+      }
+      return AVAILABLE_DRIVE_SIZES_TB[AVAILABLE_DRIVE_SIZES_TB.length - 1];
+    }
+
+    function addRow(table, label, amount) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${label}</td><td>${money(amount)}</td>`;
+      table.appendChild(tr);
+      return tr;
+    }
+
+    function addSubtotalRow(table, label, amount) {
+      const tr = addRow(table, label, amount);
+      tr.classList.add('subtotal');
+      return tr;
+    }
+
+    document.getElementById('estimatorForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const outdoor = parseInt(document.getElementById('outdoorCams').value, 10) || 0;
+      const indoor = parseInt(document.getElementById('indoorCams').value, 10) || 0;
+      const totalCameras = outdoor + indoor;
+      const tier = document.getElementById('cameraTier').value;
+      const difficulty = document.getElementById('difficulty').value;
+      const retentionDays = parseInt(document.getElementById('retention').value, 10);
+      const wantsRemoteAccess = document.getElementById('remoteAccess').checked;
+      const hasDetachedBuilding = document.getElementById('detachedBuilding').checked;
+
+      if (totalCameras < 1) {
+        alert('Add at least one camera to get an estimate.');
+        return;
+      }
+
+      // ---------------- Equipment ----------------
+      const equipmentTable = document.getElementById('equipmentTable');
+      equipmentTable.innerHTML = '';
+
+      const camera = PRICING.cameras[tier];
+      const cameraLineTotal = camera.price * totalCameras;
+      addRow(equipmentTable, `${totalCameras} × ${camera.label}`, cameraLineTotal);
+
+      const nvrUnits = pickNvr(totalCameras);
+      const nvrTotal = nvrUnits.reduce((sum, u) => sum + u.price, 0);
+      const nvrLabel = nvrUnits.length > 1 ? `${nvrUnits.length} × ${nvrUnits[0].label}` : nvrUnits[0].label;
+      addRow(equipmentTable, nvrLabel, nvrTotal);
+      if (totalCameras > 16) {
+        addRow(equipmentTable, 'Note: systems over 16 cameras may need a custom multi-NVR design', 0);
+      }
+
+      let switchTotal = 0;
+      if (hasDetachedBuilding) {
+        switchTotal = PRICING.extraPoeSwitch.price;
+        addRow(equipmentTable, PRICING.extraPoeSwitch.label, switchTotal);
+      }
+
+      const storageTB = pickStorageTB(totalCameras, tier, retentionDays);
+      const storageTotal = storageTB * PRICING.storagePricePerTB;
+      addRow(equipmentTable, `${storageTB}TB surveillance hard drive (~${retentionDays}-day retention)`, storageTotal);
+
+      const cablingTotal = PRICING.cablingPerCamera * totalCameras;
+      addRow(equipmentTable, `Cabling, connectors & mounting hardware (${totalCameras} cameras)`, cablingTotal);
+
+      const equipmentSubtotal = cameraLineTotal + nvrTotal + switchTotal + storageTotal + cablingTotal;
+      const equipmentWithMarkup = equipmentSubtotal * (1 + PRICING.equipmentMarkup);
+      addSubtotalRow(equipmentTable, `Equipment total (incl. ${Math.round(PRICING.equipmentMarkup * 100)}% markup)`, equipmentWithMarkup);
+
+      // ---------------- Labor ----------------
+      const laborTable = document.getElementById('laborTable');
+      laborTable.innerHTML = '';
+
+      const installHours = totalCameras * PRICING.hoursPerCamera[difficulty];
+      addRow(laborTable, `Camera mounting & cable runs (${installHours.toFixed(1)} hrs)`, installHours * PRICING.laborRatePerHour);
+
+      addRow(laborTable, `NVR & network setup (${PRICING.nvrSetupHours} hrs)`, PRICING.nvrSetupHours * PRICING.laborRatePerHour);
+
+      let remoteHours = 0;
+      if (wantsRemoteAccess) {
+        remoteHours = PRICING.remoteAccessHours;
+        addRow(laborTable, `Mobile app / remote access setup (${remoteHours} hr)`, remoteHours * PRICING.laborRatePerHour);
+      }
+
+      const totalLaborHours = installHours + PRICING.nvrSetupHours + remoteHours;
+      const laborTotal = totalLaborHours * PRICING.laborRatePerHour;
+      addSubtotalRow(laborTable, `Labor total (${totalLaborHours.toFixed(1)} hrs @ ${money(PRICING.laborRatePerHour)}/hr)`, laborTotal);
+
+      addRow(laborTable, 'Trip / service call fee', PRICING.tripFee);
+
+      // ---------------- Total ----------------
+      const rawTotal = equipmentWithMarkup + laborTotal + PRICING.tripFee;
+      const finalTotal = Math.max(rawTotal, PRICING.minimumJobPrice);
+
+      const low = finalTotal * (1 - PRICING.estimateRangePct);
+      const high = finalTotal * (1 + PRICING.estimateRangePct);
+      document.getElementById('totalRange').textContent = `${money(low)} – ${money(high)}`;
+
+      document.getElementById('results').classList.remove('hidden');
+      document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+</body>
+</html>
